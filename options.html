@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { padding: 20px; font-family: -apple-system, sans-serif; max-width: 600px; background: #fff; color: #0f1419; }
+    h2 { border-bottom: 1px solid #eff3f4; padding-bottom: 10px; }
+    label { display: block; margin-top: 15px; font-weight: bold; font-size: 14px; }
+    input[type="number"], textarea { width: 100%; padding: 10px; margin-top: 5px; box-sizing: border-box; border: 1px solid #cfd9de; border-radius: 4px; font-size: 14px; }
+    textarea { font-family: monospace; }
+    button { margin-top: 20px; padding: 12px 24px; cursor: pointer; background: #1d9bf0; color: white; border: none; border-radius: 9999px; font-weight: bold; font-size: 15px; }
+    button:hover { background: #1a8cd8; }
+    .status-msg { margin-top: 10px; color: #00ba7c; font-weight: 500; }
+    .helper { font-size: 12px; color: #536471; margin-top: 4px; font-weight: normal; }
+    
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; table-layout: fixed; }
+    th { background: #f7f9f9; padding: 12px; text-align: left; font-size: 13px; border-bottom: 2px solid #eff3f4; }
+    td { padding: 12px; font-size: 13px; border-bottom: 1px solid #eff3f4; word-wrap: break-word; vertical-align: top; }
+    .bio-text { font-size: 11px; color: #536471; margin-top: 4px; display: block; }
+  </style>
+</head>
+<body>
+  <h2>AntiBlue Settings</h2>
+  
+  <label for="blockKeywords">Bio block keywords (comma separated)</label>
+  <div class="helper">Accounts with these keywords in bio will be targeted.</div>
+  <textarea id="blockKeywords" rows="3" placeholder="bot, crypto, nft, etc"></textarea>
+
+  <label for="whitelist">Whitelist Handles (comma separated, no @)</label>
+  <div class="helper">These users will never be blocked.</div>
+  <textarea id="whitelist" rows="3" placeholder="elonmusk, x, twitter"></textarea>
+
+  <div style="display: flex; gap: 20px;">
+    <div style="flex: 1;">
+      <label for="maxTweetsToScan">Max Tweets to Scan</label>
+      <input type="number" id="maxTweetsToScan" value="50">
+    </div>
+    <div style="flex: 1;">
+      <label for="maxBlocksPerScan">Max Blocks per session</label>
+      <input type="number" id="maxBlocksPerScan" value="10">
+    </div>
+  </div>
+
+  <label style="display: flex; align-items: center; margin-top: 20px; cursor: pointer;">
+    <input type="checkbox" id="vacuumMode" style="width: 20px; height: 20px; margin-right: 10px;">
+    <div>
+      <div style="font-weight: bold;">Vacuum cleaner mode (Auto-remove blues)</div>
+      <div class="helper">If enabled, targets are blocked immediately without manual review.</div>
+    </div>
+  </label>
+
+  <label style="display: flex; align-items: center; margin-top: 15px; cursor: pointer;">
+    <input type="checkbox" id="reducePremium" style="width: 20px; height: 20px; margin-right: 10px;">
+    <div>
+      <div style="font-weight: bold;">Reduce premium content (Not interested)</div>
+      <div class="helper">Automatically marks premium posts as "Not interested" during scan.</div>
+    </div>
+  </label>
+
+  <button id="saveBtn">Save Settings</button>
+  <div id="status" class="status-msg"></div>
+
+  <hr style="margin-top: 40px; border: 0; border-top: 1px solid #eff3f4;">
+  
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
+    <h3>Block History</h3>
+    <div>
+      <button id="exportLogsBtn" style="background: #00ba7c; padding: 8px 16px; font-size: 13px;">Export CSV</button>
+      <button id="clearLogsBtn" style="background: #f4212e; padding: 8px 16px; font-size: 13px; margin-left: 8px;">Clear All</button>
+    </div>
+  </div>
+  
+  <div style="max-height: 600px; overflow-y: auto; border: 1px solid #eff3f4; border-radius: 16px; margin-top: 10px;">
+    <table>
+      <thead style="position: sticky; top: 0; background: #fff; z-index: 1;">
+        <tr>
+          <th style="width: 18%;">User</th>
+          <th style="width: 40%;">Details (Bio)</th>
+          <th style="width: 14%;">Reason</th>
+          <th style="width: 14%;">Context</th>
+          <th style="width: 14%;">Cancel Block</th>
+        </tr>
+      </thead>
+      <tbody id="logBody">
+        <!-- Logs -->
+      </tbody>
+    </table>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
